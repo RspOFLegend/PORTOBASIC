@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio M DAFFA AL AYUBI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">Porto<span>Folio</span></div>
+
+        <!-- Hamburger Button (hanya tampil di mobile) -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Nav Links -->
+        <div class="nav-links" id="navLinks">
+            <a href="#home" onclick="tutupMenu()">Home</a>
+            <a href="#portofolio" onclick="tutupMenu()">Portofolio</a>
+            <a href="#" onclick="bukaAdminDanTutupMenu()">Admin Dashboard</a>
+        </div>
+
+        <!-- Overlay untuk menutup menu saat klik di luar -->
+        <div class="nav-overlay" id="navOverlay"></div>
+    </nav>
+
+    <!-- IDENTITY SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <img
+                src="pasfoto.JPG"
+                alt="Foto Profil"
+                class="foto-profil"
+                onerror="this.src='https://via.placeholder.com/150?text=Foto'"
+            >
+            <h1>Halo, Saya <span>M. Daffa Al Ayubi</span></h1>
+            <p class="subtitle">Web Developer & UI/UX DESIGNER</p>
+            <p class="bio">"Belajar hal baru setiap hari"</p>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO GALLERY -->
+    <section id="portofolio" class="section-porto">
+        <h2>My Recent Project's</h2>
+        <div class="filters">
+            <button class="filter-btn active" data-kat="All"    onclick="filterProyek('All')">All Projects</button>
+            <button class="filter-btn"        data-kat="Web"    onclick="filterProyek('Web')">Web</button>
+            <button class="filter-btn"        data-kat="Mobile" onclick="filterProyek('Mobile')">Mobile</button>
+            <button class="filter-btn"        data-kat="IoT"    onclick="filterProyek('IoT')">IoT</button>
+        </div>
+        <div id="proyekList" class="grid"></div>
+    </section>
+
+    <!-- LOGIN OVERLAY -->
+    <div id="loginOverlay" class="overlay" style="display:none;">
+        <div class="login-box">
+            <h3>Admin Login</h3>
+            <p class="login-sub">Masuk untuk mengelola proyek</p>
+            <form id="loginForm">
+                <input type="text"     id="loginUser" placeholder="Username" required>
+                <input type="password" id="loginPass" placeholder="Password" required>
+                <div id="loginError" class="error-msg" style="display:none;">Username atau password salah!</div>
+                <button type="submit">Login</button>
+                <button type="button" class="btn-batal" onclick="tutupLogin()">Batal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminDashboard" class="section-admin" style="display:none;">
+        <div class="admin-box">
+            <div class="admin-header">
+                <h2>Admin Dashboard</h2>
+                <button onclick="logout()" class="btn-logout">Logout</button>
+            </div>
+            <p class="admin-sub">Tambah proyek baru ke galeri publik.</p>
+            <form id="proyekForm">
+                <input type="text" id="inputNama"     placeholder="Nama Proyek" required>
+                <input type="text" id="inputGambar"   placeholder="URL Gambar (https://...)" required>
+                <select id="inputKategori">
+                    <option value="Web">Web Development</option>
+                    <option value="Mobile">Mobile Development</option>
+                    <option value="IoT">IoT</option>
+                </select>
+                <textarea id="inputDeskripsi" placeholder="Deskripsi singkat proyek..." rows="3"></textarea>
+                <button type="submit">Publish Project</button>
+            </form>
+            <div id="alertBox" class="alert" style="display:none;"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>2026 PortoFolio M Daffa Al Ayubi</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
